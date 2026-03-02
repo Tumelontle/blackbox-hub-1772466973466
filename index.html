@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blackbox hub | Strategic Professional Excellence</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@700;800;900&display=swap');
+
+        :root {
+            --primary: #0a0a0a;
+            --secondary: #2563eb;
+            --accent: #60a5fa;
+            --text-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --primary-rgb: 37, 99, 235;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 900;
+            line-height: 1.1;
+        }
+
+        section {
+            padding: 140px 10%;
+            position: relative;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 36px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            color: var(--white);
+            box-shadow: 0 10px 30px rgba(var(--primary-rgb), 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(var(--primary-rgb), 0.5);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo img {
+            height: 45px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&h=1080&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3.5rem, 8vw, 6rem);
+            margin-bottom: 24px;
+            background: linear-gradient(to right, #fff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 40px;
+            color: rgba(255,255,255,0.8);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* About Section */
+        #about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+        }
+
+        .about-tag {
+            color: var(--secondary);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .about-text h2 {
+            font-size: 3rem;
+            margin-bottom: 24px;
+            color: var(--primary);
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        /* Services Section */
+        #services {
+            background-color: #f8fafc;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+        }
+
+        .service-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .service-info {
+            padding: 40px;
+        }
+
+        .service-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .service-info p {
+            color: var(--text-muted);
+        }
+
+        /* Stats Section */
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            background: var(--primary);
+            padding: 100px 10%;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 4rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .stat-item p {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            opacity: 0.8;
+        }
+
+        /* Testimonials */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            padding: 40px;
+            background: #fff;
+            border-radius: 24px;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .user-info img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+        }
+
+        .stars {
+            color: #fbbf24;
+            margin-bottom: 15px;
+        }
+
+        /* CTA Section */
+        #cta-banner {
+            background: linear-gradient(135deg, var(--primary) 0%, #1e293b 100%);
+            text-align: center;
+            color: var(--white);
+            border-radius: 40px;
+            margin: 0 5% 100px 5%;
+            padding: 100px 40px;
+        }
+
+        #cta-banner h2 {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+        }
+
+        /* Contact Section */
+        #contact {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 100px;
+            background: #fff;
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 20px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(var(--primary-rgb), 0.1);
+        }
+
+        /* Footer */
+        footer {
+            padding: 80px 10% 40px;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-placeholder {
+            width: 40px;
+            height: 40px;
+            background: #e2e8f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-placeholder:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            #about, #contact {
+                grid-template-columns: 1fr;
+            }
+            .services-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 5%;
+            }
+            .nav-links {
+                display: none;
+            }
+            section {
+                padding: 100px 5%;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 3.5rem;
+            }
+            .stats-container {
+                flex-direction: column;
+                gap: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <img src="https://urtxkxyhbvspgnaokmwc.supabase.co/storage/v1/object/public/logos/6308c1e4-f19f-411b-8c00-dce413273a64/1_transparent.png" alt="Blackbox hub logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="btn btn-primary" style="padding: 12px 24px; font-size: 0.8rem;">Get Started</a>
+    </nav>
+
+    <header id="hero">
+        <div class="hero-content">
+            <h1>Decode Your Potential.</h1>
+            <p>Blackbox hub provides the high-performance operational intelligence and strategic framework required for market leaders to thrive in complex environments.</p>
+            <div class="hero-btns">
+                <a href="#services" class="btn btn-primary">Our Solutions</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop" alt="Blackbox hub team working">
+        </div>
+        <div class="about-text">
+            <span class="about-tag">Behind the Vision</span>
+            <h2>We handle the complexity, you drive the results.</h2>
+            <p>At Blackbox hub, we specialize in the "how" of professional services. While others focus on surface-level metrics, we dive deep into the operational architecture of your business to find hidden efficiencies and scalable growth paths.</p>
+            <p>Our methodology is built on data-driven insights and decade-long industry expertise. We serve as the strategic engine for firms looking to modernize their service delivery without compromising on quality.</p>
+            <a href="#contact" class="btn btn-primary">Learn Our Process</a>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="section-header">
+            <span class="about-tag">Core Competencies</span>
+            <h2>Tailored Strategic Solutions</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=400&fit=crop" alt="Executive Strategy" class="service-img">
+                <div class="service-info">
+                    <h3>Executive Strategy</h3>
+                    <p>High-level advisory services for C-suite leaders navigating market shifts and internal restructuring.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&h=400&fit=crop" alt="Operational Intelligence" class="service-img">
+                <div class="service-info">
+                    <h3>Operational Intelligence</h3>
+                    <p>Streamlining internal workflows and implementing advanced management systems to maximize output.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=400&fit=crop" alt="Growth Scalability" class="service-img">
+                <div class="service-info">
+                    <h3>Growth Scalability</h3>
+                    <p>Sustainable expansion frameworks that ensure your infrastructure grows as fast as your client list.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="stats-container">
+        <div class="stat-item">
+            <h3>250+</h3>
+            <p>Enterprises Optimized</p>
+        </div>
+        <div class="stat-item">
+            <h3>12+</h3>
+            <p>Years Experience</p>
+        </div>
+        <div class="stat-item">
+            <h3>$1.2B</h3>
+            <p>Client Revenue Impact</p>
+        </div>
+        <div class="stat-item">
+            <h3>98%</h3>
+            <p>Retention Rate</p>
+        </div>
+    </div>
+
+    <section id="testimonials">
+        <div class="section-header">
+            <span class="about-tag">Client Feedback</span>
+            <h2>What Industry Leaders Say</h2>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"Blackbox hub transformed our internal reporting structure. We now have clarity on every project we didn't think was possible."</p>
+                <div class="user-info" style="margin-top: 20px;">
+                    <img src="https://ui-avatars.com/api/?name=Marcus+Reed&background=2563eb&color=fff" alt="Marcus Reed">
+                    <div>
+                        <strong>Marcus Reed</strong><br>
+                        <small>COO, Global Logistics</small>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"Their strategic framework for scalability allowed us to double our intake in six months without hiring a single extra manager."</p>
+                <div class="user-info" style="margin-top: 20px;">
+                    <img src="https://ui-avatars.com/api/?name=Sarah+Chen&background=2563eb&color=fff" alt="Sarah Chen">
+                    <div>
+                        <strong>Sarah Chen</strong><br>
+                        <small>Director, FinTech Partners</small>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"The professional services industry is crowded, but Blackbox hub stands alone in their technical depth and execution."</p>
+                <div class="user-info" style="margin-top: 20px;">
+                    <img src="https://ui-avatars.com/api/?name=David+Vance&background=2563eb&color=fff" alt="David Vance">
+                    <div>
+                        <strong>David Vance</strong><br>
+                        <small>Founder, Vance Legal</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="cta-banner">
+        <h2>Ready to unlock your hub?</h2>
+        <p style="margin-bottom: 40px; font-size: 1.2rem; opacity: 0.9;">Join the ranks of high-performance firms already utilizing our strategic engine.</p>
+        <a href="#contact" class="btn" style="background: #fff; color: var(--primary);">Schedule a Consultation</a>
+    </div>
+
+    <section id="contact">
+        <div class="contact-text">
+            <span class="about-tag">Connect</span>
+            <h2>Let's build your strategic foundation.</h2>
+            <p style="margin-bottom: 40px;">Reach out today for a confidential assessment of your professional services architecture.</p>
+            <div class="contact-details">
+                <div style="margin-bottom: 20px;">
+                    <strong>Office Headquarters</strong><br>
+                    101 Innovation Plaza, Suite 400<br>
+                    Tech District, NY 10013
+                </div>
+                <div>
+                    <strong>Direct Inquiries</strong><br>
+                    hello@blackboxhub.com<br>
+                    +1 (555) 890-4432
+                </div>
+            </div>
+        </div>
+        <form class="contact-form">
+            <div class="form-group">
+                <input type="text" placeholder="Full Name" required>
+            </div>
+            <div class="form-group">
+                <input type="email" placeholder="Business Email" required>
+            </div>
+            <div class="form-group">
+                <select style="width: 100%; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-family: inherit;">
+                    <option>Select Service Interest</option>
+                    <option>Executive Strategy</option>
+                    <option>Operational Intelligence</option>
+                    <option>Growth Scalability</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <textarea rows="5" placeholder="Tell us about your objectives..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="logo">
+                <img src="https://urtxkxyhbvspgnaokmwc.supabase.co/storage/v1/object/public/logos/6308c1e4-f19f-411b-8c00-dce413273a64/1_transparent.png" alt="Blackbox hub logo">
+            </div>
+            <div class="social-links">
+                <a href="#" class="social-placeholder">LI</a>
+                <a href="#" class="social-placeholder">TW</a>
+                <a href="#" class="social-placeholder">IG</a>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2024 Blackbox hub. All rights reserved. Professional Services & Strategic Consulting.
+        </div>
+    </footer>
+
+</body>
+</html></html><!-- Additional prompt: Use better images and make header logo  x2
+ -->
